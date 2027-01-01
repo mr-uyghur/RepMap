@@ -141,7 +141,8 @@ CLAUDE.md
 # ============================================================
 # AI Agents tooling
 # ============================================================
-.agents/
+.agents/*
+!.agents/environment.json
 .codex/
 .antigravitycli/
 skills-lock.json
