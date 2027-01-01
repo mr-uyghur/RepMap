@@ -1,0 +1,9 @@
+{
+  "install": "(cd frontend && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund) && node scripts/split-zips.mjs) && ([ -x backend/venv/bin/python ] || python3 -m venv backend/venv) && backend/venv/bin/pip install --disable-pip-version-check -q -r backend/requirements/prod.txt && ([ -f backend/.env ] || printf 'DJANGO_SECRET_KEY=%s\\nDEBUG=True\\n' \"$(backend/venv/bin/python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')\" > backend/.env) && (cd backend && ./venv/bin/python manage.py migrate --noinput)",
+  "terminals": [
+    {
+      "name": "Frontend Dev Server",
+      "command": "cd frontend && npm run dev"
+    }
+  ]
+}
